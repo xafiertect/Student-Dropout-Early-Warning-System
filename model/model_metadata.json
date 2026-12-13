@@ -1,0 +1,119 @@
+{
+  "model_name": "Tuned Gradient Boosting Classifier",
+  "metrics": {
+    "model_name": "Tuned Gradient Boosting Classifier",
+    "accuracy": 0.9325,
+    "precision": 0.9094,
+    "recall": 0.919,
+    "f1_score": 0.9142,
+    "roc_auc": 0.9728,
+    "pr_auc": 0.9715
+  },
+  "raw_features": [
+    "Course",
+    "Marital_status",
+    "Daytime_evening_attendance",
+    "Gender",
+    "Age_at_enrollment",
+    "Admission_grade",
+    "Previous_qualification_grade",
+    "Displaced",
+    "Debtor",
+    "Tuition_fees_up_to_date",
+    "Scholarship_holder",
+    "Curricular_units_1st_sem_enrolled",
+    "Curricular_units_1st_sem_evaluations",
+    "Curricular_units_1st_sem_approved",
+    "Curricular_units_1st_sem_grade",
+    "Curricular_units_2nd_sem_enrolled",
+    "Curricular_units_2nd_sem_evaluations",
+    "Curricular_units_2nd_sem_approved",
+    "Curricular_units_2nd_sem_grade"
+  ],
+  "categorical_features": [
+    "Course",
+    "Marital_status"
+  ],
+  "numeric_features": [
+    "Daytime_evening_attendance",
+    "Gender",
+    "Age_at_enrollment",
+    "Admission_grade",
+    "Previous_qualification_grade",
+    "Displaced",
+    "Debtor",
+    "Tuition_fees_up_to_date",
+    "Scholarship_holder",
+    "Curricular_units_1st_sem_enrolled",
+    "Curricular_units_1st_sem_evaluations",
+    "Curricular_units_1st_sem_approved",
+    "Curricular_units_1st_sem_grade",
+    "Curricular_units_2nd_sem_enrolled",
+    "Curricular_units_2nd_sem_evaluations",
+    "Curricular_units_2nd_sem_approved",
+    "Curricular_units_2nd_sem_grade",
+    "Sem1_approval_rate",
+    "Sem2_approval_rate",
+    "Total_approved_units",
+    "Avg_sem_grade",
+    "Grade_diff",
+    "Approved_diff",
+    "Financial_risk_score"
+  ],
+  "risk_thresholds": {
+    "low_max": 0.35,
+    "medium_max": 0.65
+  },
+  "dataset_stats": {
+    "total_students": 4424,
+    "dropout_count": 1421,
+    "graduate_count": 2209,
+    "enrolled_count": 794,
+    "dropout_rate_pct": 32.12,
+    "enrolled_high_risk_count": 333,
+    "enrolled_medium_risk_count": 131,
+    "enrolled_low_risk_count": 330
+  },
+  "top_features": [
+    {
+      "Feature": "Sem2_approval_rate",
+      "Importance": 0.6983090041240654
+    },
+    {
+      "Feature": "Sem1_approval_rate",
+      "Importance": 0.07131357855458272
+    },
+    {
+      "Feature": "Tuition_fees_up_to_date",
+      "Importance": 0.03906062135875869
+    },
+    {
+      "Feature": "Total_approved_units",
+      "Importance": 0.028842588439998457
+    },
+    {
+      "Feature": "Curricular_units_1st_sem_enrolled",
+      "Importance": 0.027624280446001914
+    },
+    {
+      "Feature": "Financial_risk_score",
+      "Importance": 0.019533339880160924
+    },
+    {
+      "Feature": "Curricular_units_2nd_sem_approved",
+      "Importance": 0.01313486096874377
+    },
+    {
+      "Feature": "Curricular_units_2nd_sem_enrolled",
+      "Importance": 0.012871612491097023
+    },
+    {
+      "Feature": "Scholarship_holder",
+      "Importance": 0.010862705732103036
+    },
+    {
+      "Feature": "Admission_grade",
+      "Importance": 0.010768555667317974
+    }
+  ]
+}
