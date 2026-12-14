@@ -2,44 +2,57 @@
 
 ## Business Understanding
 
-**Jaya Jaya Institut** is a higher education institution established in 2000 that has produced many reputable graduates. Despite its strong academic reputation, the institution faces a critical challenge: a high student **dropout** rate. Based on historical data covering **4,424 students**, **1,421 students (32.12%)** dropped out, **2,209 students (49.93%)** graduated (*Graduate*), and **794 students (17.95%)** are currently active (*Enrolled*).
+**Jaya Jaya Institut** is a higher education institution established in 2000 that has produced many reputable graduates. Despite its strong track record, the institution still faces a significant challenge: a high number of students who do not complete their education (**dropout**).
 
-Having nearly one in three students fail to complete their studies directly impacts institutional reputation, academic effectiveness, and operational sustainability. Therefore, Jaya Jaya Institut needs a data-driven monitoring dashboard and an early warning system capable of identifying at-risk students as early as possible so targeted guidance and intervention programs can be delivered promptly.
+A high student dropout rate is a serious concern for an educational institution because it directly impacts academic effectiveness, institutional reputation, and operational sustainability. Therefore, Jaya Jaya Institut wants to identify students who may be at risk of dropping out as early as possible so that the institution can provide timely guidance, mentoring, and targeted support programs.
 
 ### Business Problems
-1. **High student dropout rate (32.12%)** across study programs without a proactive early-risk detection mechanism.
-2. **Lack of quantitative visibility into the primary drivers of dropout**—spanning early academic performance (Semesters 1 & 2), financial factors (tuition payment status, debt, scholarships), demographic attributes, and attendance schedules.
-3. **Absence of a centralized business dashboard** for institutional leadership and academic teams to monitor student performance and dropout risk across departments.
-4. **No ready-to-use machine learning prototype** for academic advisors to score individual students or screen active (*Enrolled*) cohorts for immediate intervention.
+1. **High student dropout phenomenon** across the institution without a proactive early-risk detection mechanism to support timely intervention.
+2. **Lack of clear visibility into the key factors contributing to student dropout**, spanning academic performance, financial conditions, demographic attributes, and study attendance schedules.
+3. **Absence of a centralized business dashboard** for institutional leadership and academic teams to monitor student performance and dropout trends across study programs.
+4. **No ready-to-use machine learning prototype** for academic advisors to assess student dropout risk early and prioritize special guidance programs.
 
 ### Project Scope
 This project covers the complete end-to-end data science lifecycle:
-1. **Business & Data Understanding**: Comprehensive exploratory data analysis (EDA) of 4,424 student records (37 attributes) across academic, financial, demographic, and study-program dimensions in [`notebook.ipynb`](notebook.ipynb).
-2. **Data Preparation & Feature Engineering**: Splitting resolved outcomes (`Dropout` vs. `Graduate`, n = 3,630) for supervised learning while reserving active students (`Enrolled`, n = 794) as a live early-warning inference cohort; engineering 7 domain features (`Sem1_approval_rate`, `Sem2_approval_rate`, `Total_approved_units`, `Avg_sem_grade`, `Grade_diff`, `Approved_diff`, `Financial_risk_score`); and building a leakage-free preprocessing pipeline.
-3. **Modeling & Evaluation**: Comparing 4 classification algorithms (*Logistic Regression*, *Random Forest*, *Gradient Boosting*, and *Extra Trees*) via 5-Fold Stratified Cross-Validation followed by hyperparameter tuning (`GridSearchCV`). The final model (**Tuned Gradient Boosting Classifier**) achieves **93.25% Accuracy**, **90.94% Precision**, **91.90% Recall**, **91.42% F1-Score**, and **0.9728 ROC-AUC** on the holdout test set.
-4. **Business Dashboard**: Building an interactive **Metabase** dashboard (`metabase.db.mv.db`) featuring 4 executive KPIs, 8 analytical charts covering key dropout drivers, and 4 interactive filters.
-5. **Machine Learning Prototype Deployment**: Building and deploying an interactive **Streamlit** web application (`app.py`) to **Streamlit Community Cloud** supporting individual risk assessment, batch CSV/active-cohort screening, and automated intervention recommendations.
+1. **Business & Data Understanding**: Conducting exploratory data analysis (EDA) on student academic, financial, demographic, and study-program records in [`notebook.ipynb`](notebook.ipynb) to uncover dropout patterns and key risk drivers.
+2. **Data Preparation & Feature Engineering**: Cleaning and encoding attributes, separating resolved academic outcomes (*Dropout* vs. *Graduate*) for supervised model training while reserving active (*Enrolled*) students for early-warning risk screening, engineering domain-relevant academic and financial features, and constructing a leakage-free preprocessing pipeline.
+3. **Modeling & Evaluation**: Benchmarking multiple classification algorithms (*Logistic Regression*, *Random Forest*, *Gradient Boosting*, and *Extra Trees*) using Stratified Cross-Validation followed by hyperparameter tuning and holdout evaluation to select the best early-warning model.
+4. **Business Dashboard**: Designing and building an interactive **Metabase** dashboard (`metabase.db.mv.db`) with executive KPIs, analytical visualizations of key dropout factors, and interactive filters.
+5. **Machine Learning Prototype Deployment**: Developing and deploying an interactive **Streamlit** web application (`app.py`) to **Streamlit Community Cloud** supporting individual student risk assessment, batch CSV/active-cohort screening, and actionable intervention recommendations.
 
 ### Preparation
 
 **Data source:** [Dicoding Academy — Students' Performance Dataset](https://github.com/dicodingacademy/dicoding_dataset/tree/main/students_performance) (adapted from the UCI Machine Learning Repository: *Predict Students' Dropout and Academic Success*, Realinho et al., 2021). A local copy is included in [`data.csv`](data.csv).
 
 **Environment setup:**
+
+- **Python version:** `Python 3.15.2` (required to ensure compatibility across the notebook, serialized model pipeline, and Streamlit dependencies in `requirements.txt`)
+- **Metabase version:** `Metabase v0.65.9.2` (Docker image `metabase/metabase:v0.65.9.2`, required to ensure full feature compatibility, database schema alignment, configuration fidelity, and consistent dashboard rendering when loading `metabase.db.mv.db`)
+
 ```bash
-# 1. Create and activate a virtual environment
+# 1. Verify Python version (Python 3.15.2)
+python3 --version
+
+# 2. Create and activate a virtual environment
 python3 -m venv .venv
 source .venv/bin/activate        # Linux / macOS
 # .venv\Scripts\activate         # Windows
 
-# 2. Install all project dependencies
+# 3. Install all project dependencies
 pip install -r requirements.txt
+
+# 4. Run Metabase v0.65.9.2 with the pre-built dashboard database (Docker required)
+docker run -d -p 3000:3000 \
+  -v "$(pwd)/metabase.db.mv.db:/metabase.db/metabase.db.mv.db" \
+  --name metabase \
+  metabase/metabase:v0.65.9.2
 ```
 
 ## Business Dashboard
 
-The business dashboard was built using **Metabase** under the title **"Jaya Jaya Institut — Student Dropout & Performance Dashboard"** and exported as a fully self-contained database instance in [`metabase.db.mv.db`](metabase.db.mv.db) (embedding all 4,424 decoded student records, saved questions, and dashboard definitions so it works offline without external database dependencies).
+The business dashboard was built using **Metabase v0.65.9.2** under the title **"Jaya Jaya Institut — Student Dropout & Performance Dashboard"** and exported as a fully self-contained database instance in [`metabase.db.mv.db`](metabase.db.mv.db) (embedding all 4,424 decoded student records, saved questions, and dashboard definitions so it works offline without external database dependencies).
 
-![Jaya Jaya Institut Business Dashboard](dashboard.jpg)
+![Jaya Jaya Institut Business Dashboard](elkana_xafier-dashboard.jpg)
 
 ### Metabase Login Credentials
 - **Email:** `root@mail.com`
@@ -50,7 +63,7 @@ The business dashboard was built using **Metabase** under the title **"Jaya Jaya
 docker run -d -p 3000:3000 \
   -v "$(pwd)/metabase.db.mv.db:/metabase.db/metabase.db.mv.db" \
   --name metabase \
-  metabase/metabase
+  metabase/metabase:v0.65.9.2
 ```
 Once the container is running, open `http://localhost:3000`, sign in with the credentials above, and navigate to **Jaya Jaya Institut Analytics** → **Jaya Jaya Institut — Student Dropout & Performance Dashboard**.
 
