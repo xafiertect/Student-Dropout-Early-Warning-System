@@ -1,6 +1,31 @@
-# Final Project: Solving an Edutech Institution's Business Problem
+<div align="center">
 
-## Business Understanding
+# 🎓 Student Dropout Early Warning System
+
+**Final Project: Solving an Edutech Institution's Business Problem — Jaya Jaya Institut**
+
+([https://student-dropout-early-warning-system-8mevukwrron9askjqq5mwt.streamlit.app/](https://student-dropout-early-warning-system-8mevukwrron9askjqq5mwt.streamlit.app/))
+
+### Dropout Risk Prediction · Exploratory Data Analysis · Metabase BI Dashboard · Early Intervention
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.15.2-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.15.2" />
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/Scikit--Learn-1.10.0-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-Learn 1.10.0" />
+  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas" />
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
+  <img src="https://img.shields.io/badge/Plotly-3F4F75?style=for-the-badge&logo=plotly&logoColor=white" alt="Plotly" />
+  <br />
+  <img src="https://img.shields.io/badge/Metabase-v0.65.9.2-509EE3?style=for-the-badge&logo=metabase&logoColor=white" alt="Metabase v0.65.9.2" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Jupyter-F37626?style=for-the-badge&logo=jupyter&logoColor=white" alt="Jupyter" />
+</p>
+
+</div>
+
+---
+
+## 📖 Business Understanding
 
 **Jaya Jaya Institut** is a higher education institution established in 2000 that has produced many reputable graduates. Despite its strong track record, the institution still faces a significant challenge: a high number of students who do not complete their education (**dropout**).
 
@@ -48,7 +73,7 @@ docker run -d -p 3000:3000 \
   metabase/metabase:v0.65.9.2
 ```
 
-## Business Dashboard
+## 📊 Business Dashboard
 
 The business dashboard was built using **Metabase v0.65.9.2** under the title **"Jaya Jaya Institut — Student Dropout & Performance Dashboard"** and exported as a fully self-contained database instance in [`metabase.db.mv.db`](metabase.db.mv.db) (embedding all 4,424 decoded student records, saved questions, and dashboard definitions so it works offline without external database dependencies).
 
@@ -76,7 +101,7 @@ The dashboard includes **4 interactive filters** (*Study Program*, *Gender*, *At
 5. **Dropout Rate by Age Group & Gender–Attendance Schedule (Bar Charts)**: Older enrollees aged **26–35 (57.6%)** and **36+ (53.1%)** as well as **Male – Evening (55.6%)** students exhibit the highest demographic risk.
 6. **Dropout Rate by Study Program (Bar Chart — All 17 Programs)**: Ranks every study program from highest risk—*Biofuel Production Technologies* (66.7%), *Equinculture* (55.3%), *Informatics Engineering* (54.1%), and *Management (Evening)* (50.7%)—to highest retention—*Nursing* (15.4%) and *Social Service* (18.3%).
 
-## Running the Machine Learning System
+## 🤖 Running the Machine Learning System
 
 The early-warning machine learning prototype is built with **Streamlit** ([`app.py`](app.py)) powered by the trained **Tuned Gradient Boosting Classifier** stored in [`model/dropout_model.joblib`](model/dropout_model.joblib).
 
@@ -98,7 +123,7 @@ streamlit run app.py
 ```
 The application will be accessible in your browser at `http://localhost:8501`.
 
-## Conclusion
+## 🎯 Conclusion
 
 1. **Severe Dropout Challenge Requiring Proactive Intervention**: Out of 4,424 students at Jaya Jaya Institut, **32.12% (1,421 students)** dropped out—nearly one-third of the total student body.
 2. **First-Year Academic Progression Is the Strongest Predictor**: Feature importance analysis confirms that **`Sem2_approval_rate` (69.8%)**, **`Sem1_approval_rate` (7.1%)**, **`Tuition_fees_up_to_date` (3.9%)**, and **`Total_approved_units` (2.9%)** dominate dropout prediction. Declining course pass rates and grades between Semester 1 and Semester 2 serve as the clearest early warning signal.
